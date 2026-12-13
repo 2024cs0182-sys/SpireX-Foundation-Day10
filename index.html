@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Counter Lab</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #edf0f7;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .counter-card {
+            width: 100%;
+            max-width: 430px;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(30, 40, 70, 0.1);
+        }
+
+        .tag {
+            color: #777f98;
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        h1 {
+            color: #252d49;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #858ba0;
+            font-size: 14px;
+        }
+
+        .number-box {
+            background: #f3f5fb;
+            border-radius: 16px;
+            padding: 25px;
+            margin: 28px 0 18px;
+        }
+
+        #count {
+            font-size: 65px;
+            font-weight: bold;
+            color: #5369d8;
+            margin: 0;
+        }
+
+        #status {
+            color: #777f98;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .main-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        button {
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            opacity: 0.85;
+        }
+
+        .main-buttons button {
+            flex: 1;
+        }
+
+        .decrease {
+            background: #ffe8e5;
+            color: #c84d42;
+        }
+
+        .increase {
+            background: #e5ebff;
+            color: #435bc5;
+        }
+
+        .extra-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 13px;
+        }
+
+        .extra-buttons button {
+            flex: 1;
+        }
+
+        .plus-five {
+            background: #252d49;
+            color: white;
+        }
+
+        .reset {
+            background: #eeeeF3;
+            color: #454c62;
+        }
+
+        .footer {
+            color: #a0a4b2;
+            font-size: 12px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 400px) {
+            .counter-card {
+                padding: 22px 16px;
+            }
+
+            #count {
+                font-size: 55px;
+            }
+
+            button {
+                font-size: 13px;
+                padding: 12px 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="counter-card">
+
+        <p class="tag">YOUR DAILY COUNT</p>
+
+        <h1>My Counter App</h1>
+
+        <p class="subtitle">
+            Small steps make a big difference.
+        </p>
+
+        <div class="number-box">
+
+            <p id="count">0</p>
+
+            <p id="status">Counter is at zero</p>
+
+        </div>
+
+        <div class="main-buttons">
+
+            <button class="decrease" id="decreaseBtn">
+                − Decrease
+            </button>
+
+            <button class="increase" id="increaseBtn">
+                + Increase
+            </button>
+
+        </div>
+
+        <div class="extra-buttons">
+
+            <button class="plus-five" id="plusFiveBtn">
+                +5 Add
+            </button>
+
+            <button class="reset" id="resetBtn">
+                Reset
+            </button>
+
+        </div>
+
+        <p class="footer">
+            Built with HTML, CSS and JavaScript
+        </p>
+
+    </div>
+
+    <script>
+
+        // Starting counter value
+
+        let counter = 0;
+
+        // Get HTML elements
+
+        const countDisplay = document.getElementById("count");
+        const statusText = document.getElementById("status");
+
+        const increaseBtn = document.getElementById("increaseBtn");
+        const decreaseBtn = document.getElementById("decreaseBtn");
+        const resetBtn = document.getElementById("resetBtn");
+        const plusFiveBtn = document.getElementById("plusFiveBtn");
+
+        // Update the counter display
+
+        function updateCounter() {
+
+            countDisplay.innerText = counter;
+
+            if (counter > 0) {
+                countDisplay.style.color = "#27ae60";
+                statusText.innerText = "Great! Your count is positive.";
+            } else {
+                countDisplay.style.color = "#5369d8";
+                statusText.innerText = "Counter is at zero";
+            }
+
+        }
+
+        // Increase by one
+
+        increaseBtn.addEventListener("click", function() {
+
+            counter++;
+            updateCounter();
+
+        });
+
+        // Decrease by one
+
+        decreaseBtn.addEventListener("click", function() {
+
+            if (counter > 0) {
+                counter--;
+                updateCounter();
+            } else {
+                statusText.innerText = "Counter cannot go below zero!";
+            }
+
+        });
+
+        // Increase by five
+
+        plusFiveBtn.addEventListener("click", function() {
+
+            counter = counter + 5;
+            updateCounter();
+
+        });
+
+        // Reset the counter
+
+        resetBtn.addEventListener("click", function() {
+
+            counter = 0;
+            updateCounter();
+
+        });
+
+    </script>
+
+</body>
+</html>
